@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,383 +9,179 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet">
     <style>
         /* Additional layout-specific styles */
-        .announcement-bar {
-            background-color: var(--secondary);
-            color: var(--bg);
-            padding: 8px 0;
-            font-size: 0.875rem;
-            text-align: center;
-            font-weight: 600;
-        }
-
-        header {
-            background-color: var(--surface);
-            border-bottom: var(--border-weight) solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 0;
-        }
-
-        .logo {
-            font-family: var(--font-display);
-            font-weight: 700;
-            color: var/(--fg);
-            text-align: center;
-            line-height: 1.2;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 24px;
-        }
-
-        .nav-links a {
-            font-size: 0.9375rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-        }
-
-        .nav-links a:hover {
-            color: var(--fg);
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .nav-phone {
-            font-weight: 700;
-            color: var(--fg);
-        }
-
-        /* Hero Section */
-        .hero {
-            background-color: var(--bg);
-            padding: 80px 0;
-            overflow: hidden;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 48px;
-        }
-
-        .hero-content h1 {
-            font-size: clamp(2.5rem, 5vw, 3.5rem);
-            margin-bottom: 24px;
-            color: var(--fg);
-        }
-
-        .hero-content p {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-            max-width: 60ch;
-        }
-
-        .hero-btns {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 48px;
-        }
-
-        .trust-strip {
-            display: flex;
-            gap: 24px;
-            font-rab-size: 0.875rem;
-            color: var(--text-secondary);
-            font-weight: 600;
-        }
-
-        .hero-visual {
-            position: relative;
-            height: 500px;
-            border-radius: var(--radius);
-            background: #ddd5c7 url('https://images.unsplash.com/photo-1581244276891-83393abc6b3b?auto=format&fit=crop&q=80&w=1000') center/cover;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-        }
-
-        /* Section Headers */
-        section { padding: 100px 0; }
-        .section-header { text-align: center; margin-bottom: 64px; }
-        .eyebrow {
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            font-weight: 700;
-            color: var(--accent);
-            font-size: 0.875rem;
-            display: block;
-            margin-bottom: 12px;
-        }
-        .section-header h2 { font-size: 2.5rem; color: var(--fg); margin-bottom: 16px; }
-        .section-header p { color: var(--text-secondary); max-width: 60ch; margin: 0 auto; }
-
-        /* Feature Cards */
-        .feature-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-        }
-        .card {
-            background-color: var(--surface);
-            border: var(--border-weight) solid var(--border);
-            border-radius: var(--radius);
-            overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card:hover { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(0,0,0,0.05); }
-        .card-img { height: 240px; width: 100%; object-fit: cover; }
-        .card-body { padding: 32px; }
-        .card-title { font-size: 1.5rem; margin-bottom: 16px; color: var(--fg); }
-        .card-desc { color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; }
-        .card-list { list-style: none; margin-bottom: 32px; }
-        .card-list li {
-            padding-left: 28px;
-            position: relative;
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-        }
-        .card-list li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-            font-weight: bold;
-        }
-
-        /* Material Grid */
-        .material-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-        }
-        .material-card {
-            background: var(--surface);
-            padding: 32px 24px;
-            border: var(--border-weight) solid var(--border);
-            border-radius: var(--radius);
-            text-align: center;
-        }
-        .material-card h3 { font-size: 1.25rem; margin-bottom: 12px; }
-        .material-card p { font-size: 0.95rem; color: var(--text-secondary); }
-
-        /* Callout Banner */
-        .callout-banner {
-            margin-top: 64px;
-            background-color: var(--surface-alt);
-            border: 2px solid var(--fg);
-            padding: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-radius: var(--radius);
-        }
-        .callout-content { display: flex; align-items: center; gap: 24px; }
-        .callout-text h3 { font-size: 1.75rem; margin-bottom: 8px; }
-        .callout-text p { color: var(--text-secondary); }
-
-        /* Footer */
-        footer {
-            background-color: var(--secondary);
-            color: var(--bg);
-            padding: 80px 0 40px;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr;
-            gap: 64px;
-            margin-bottom: 64px;
-        }
-        .footer-logo h2 { font-family: var(--font-display); margin-bottom: 16px; }
-        .footer-nav ul { list-style: none; }
-        .footer-nav li { margin-bottom: 12px; }
-        .footer-nav a { color: var(--bg); opacity: 0.8; font-size: 0.95rem; transition: opacity 0.2s; }
-        .footer-nav a:hover { opacity: 1; }
-        .footer-contact h4 { margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem; }
-        .footer-contact p, .footer-contact a { color: var(--bg); opacity: 0.8; margin-bottom: 12px; display: block; text-decoration: none;}
-
-        @media (max-width: 1024px) {
-            .hero-grid, .feature-grid, .material-grid, .callout-banner, .footer-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero-visual { height: 350px; order: -1; }
-            .callout-banner { flex-direction: column; text-align: center; gap: 32px; }
-            .callel-content { flex-direction: column; }
-        }
     </style>
 </head>
+
 <body>
 
-<div class="announcement-bar">
-    🚚 Local Delivery & Landscape Spreading Available • Call Today: 864-201-4185
-</div>
-
-<header>
-    <div class="container nav-container">
-        <a href="#" class="logo" data-od-id="nav-logo">
-            H.L. Hardware & Market<br>
-            <span style="font-size: 0.75rem; font-weight: 400; opacity: 0.8;">FLEA MARKET • 864-201-4185</span>
-        </a>
-        <nav class="nav-links" data-od-id="nav-links">
-            <a href="#hardware">Hardware & Market</a>
-            <a href="#flea-market">Flea Market Rentals</a>
-            <a href="#landscape">Landscape Materials</a>
-            <a href="#delivery">Delivery & Spreading</a>
-            <a href="#contact">Contact</a>
-        </nav>
-        <div class="nav-actions" data-od-id="nav-actions">
-            <a href="tel:8642014185" class="nav-phone">864-201-4185</a>
-            <a href="#" class="btn btn-primary" data-od-id="rent-cta">Rent Vendor Space</a>
-        </div>
+    <div class="announcement-bar">
+        🚚 Local Delivery & Landscape Spreading Available • Call Today: 864-201-4185
     </div>
-</header>
 
-<section class="hero">
-    <div class="container hero-grid">
-        <div class="hero-content animate-fade-in">
-            <span class="badge" data-od-id="hero-badge">Your Local Storefront, Flea Market & Landscape Yard</span>
-            <h1 data-od-id="hero-title">Bargain Hardware, Flea Market Spaces & Landscape Delivery</h1>
-            <p data-od-id="hero-sub">Shop everyday hardware and miscellaneous deals in-store, rent a high-traffic gravel booth for your business, or get bulk mulch, gravel, and topsoil delivered and spread.</p>
-            <div class="hero-btns" data-od-id="hero-btns">
-                <a href="#hardware" class="btn btn-primary">Explore Hardware & Market</a>
-                <a href="#delivery" class="btn btn-secondary">Request Material Delivery</a>
-            </div>
-            <div class="trust-strip" data-od-id="hero-trust">
-                <span>✓ In-Store Bargain Deals</span>
-                <span>•</span>
-                <span>✓ Vendor Space Rentals</span>
-                <span>•</span>
-                <span>✓ Delivery & Spreading</span>
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo" data-od-id="nav-logo">
+                <img src="./images/logo.png" style="width: 150px;" />
+            </a>
+            <nav class="nav-links" data-od-id="nav-links">
+                <a href="/">Home</a>
+                <a href="/about.html">About Us</a>
+                <a href="/privacy-policy.html">Privacy Policy</a>
+                <a href="/terms.html">Terms of Service</a>
+                <!-- <a href="#contact">Contact</a> -->
+            </nav>
+            <div class="nav-actions" data-od-id="nav-actions">
+                <a href="tel:8642014185" class="btn btn-primary">864-201-4185</a>
+
             </div>
         </div>
-        <div class="hero-visual" data-od-id="hero-image-frame"></div>
-    </div>
-</section>
+    </header>
 
-<section id="hardware">
-    <div class="container">
-        <div class="section-header">
-            <span class="eyebrow">STOREFRONT & OUTDOOR MARKET</span>
-            <h2 data-od-id="sec1-title">Hardware, Bargains & Flea Market Booths</h2>
-            <p data-od-id="sec1-sub">Two ways to shop and sell in one convenient location.</p>
-        </div>
-        <div class="feature-grid">
-            <!-- Card A -->
-            <article class="card" data-od-id="card-hardware">
-                <img src="https://images.unsplash.com/photo-1530124566582-aa37de0e599e?auto=format&fit=crop&q=80&w=800" alt="Hardware Store" class="card-img">
-                <div class="card-body">
-                    <h3 class="card-title">Hardware & Miscellaneous Bargains</h3>
-                    <p class="card-desc">Visit our physical storefront for tools, fasteners, electrical and plumbing essentials, household goods, and rotating surplus bargains at everyday low prices.</p>
-                    <ul class="card-list">
-                        <li>Tools, hardware & DIY supplies</li>
-                        <li>Discounted miscellaneous & household items</li>
-                        <li>Friendly, local walk-in service</li>
-                    </ul>
-                    <a href="#" class="btn btn-secondary" style="width: 100%;">Visit Our Storefront</a>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content animate-fade-in">
+                <span class="badge" data-od-id="hero-badge">Your Local Storefront, Flea Market & Landscape Yard</span>
+                <h1 data-od-id="hero-title">Bargain Hardware, Flea Market Spaces & Landscape Delivery</h1>
+                <p data-od-id="hero-sub">Shop everyday hardware and miscellaneous deals in-store, rent a high-traffic
+                    gravel booth for your business, or get bulk mulch, gravel, and topsoil delivered and spread.</p>
+                <div class="hero-btns" data-od-id="hero-btns">
+                    <a href="#hardware" class="btn btn-primary">Explore Hardware & Market</a>
+                    <a href="#delivery" class="btn btn-secondary">Request Material Delivery</a>
                 </div>
-            </article>
-            <!-- Card B -->
-            <article class="card" data-od-id="card-flea">
-                <img src="https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fmt&q=80&w=800" alt="Flea Market" class="card-img">
-                <div class="card-body">
-                    <h3 class="card-title">Flea Market Vendor Space Rentals</h3>
-                    <p class="card-desc">Looking for a spot to sell your goods? Rent spacious outdoor spaces on our dedicated gravel lot with steady local foot traffic and easy customer parking.</p>
-                    <ul class="card-list">
-                        <li>Spacious, level gravel vendor stalls</li>
-                        <li>Ideal for antiques, crafts, tools & merchandise</li>
-                        <li>Flexible daily and weekend vendor rentals</li>
-                    </ul>
-                    <a href="#" class="btn btn-secondary" style="width: 100%;">Book a Vendor Space</a>
+                <div class="trust-strip" data-od-id="hero-trust">
+                    <span>✓ In-Store Bargain Deals</span>
+                    <span>•</span>
+                    <span>✓ Vendor Space Rentals</span>
+                    <span>•</span>
+                    <span>✓ Delivery & Spreading</span>
                 </div>
-            </article>
+            </div>
+            <div class="hero-visual" data-od-id="hero-image-frame"
+                style="background-image: url(./images/front-of-market.jpg);"></div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section id="landscape" style="background-color: var(--surface);">
-    <div class="container">
-        <div class="section-header">
-            <span class="eyebroll">BULK MATERIALS & SITE SERVICES</span>
-            <h2 data-od-id="sec2-title">Landscape Material Supply, Delivery & Spreading</h2>
-            <p data-od-id="sec2-sub">Quality bulk aggregates and soil—available for pickup, direct delivery, or full professional spreading.</p>
+    <section id="hardware">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">STOREFRONT & OUTDOOR MARKET</span>
+                <h2 data-od-id="sec1-title">Hardware, Bargains & Flea Market Booths</h2>
+                <p data-od-id="sec1-sub">Two ways to shop and sell in one convenient location.</p>
+            </div>
+            <div class="feature-grid">
+                <!-- Card A -->
+                <article class="card" data-od-id="card-hardware">
+                    <img src="./images/hardware-and-bargains.webp" alt="Hardware Store" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">Hardware & Miscellaneous Bargains</h3>
+                        <p class="card-desc">Visit our physical storefront for tools, fasteners, electrical and plumbing
+                            essentials, household goods, and rotating surplus bargains at everyday low prices.</p>
+                        <ul class="card-list">
+                            <li>Tools, hardware & DIY supplies</li>
+                            <li>Discounted miscellaneous & household items</li>
+                            <li>Friendly, local walk-in service</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary" style="width: 100%;">Visit Our Storefront</a>
+                    </div>
+                </article>
+                <!-- Card B -->
+                <article class="card" data-od-id="card-flea">
+                    <img src="https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fmt&q=80&w=800"
+                        alt="Flea Market" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">Flea Market Vendor Space Rentals</h3>
+                        <p class="card-desc">Looking for a spot to sell your goods? Rent spacious outdoor spaces on our
+                            dedicated gravel lot with steady local foot traffic and easy customer parking.</p>
+                        <ul class="card-list">
+                            <li>Spacious, level gravel vendor stalls</li>
+                            <li>Ideal for antiques, crafts, tools & merchandise</li>
+                            <li>Flexible daily and weekend vendor rentals</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary" style="width: 100%;">Book a Vendor Space</a>
+                    </div>
+                </article>
+            </div>
         </div>
-        <div class="material-grid" data-od-id="material-grid">
-            <div class="material-card" data-od-id="mat-gravel">
-                <h3>Gravel</h3>
-                <p>Driveway gravel, crushed stone, and decorative rock for paths, pads, and parking areas.</p>
+    </section>
+
+    <section id="landscape" style="background-color: var(--surface);">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebroll">BULK MATERIALS & SITE SERVICES</span>
+                <h2 data-od-id="sec2-title">Landscape Material Supply, Delivery & Spreading</h2>
+                <p data-od-id="sec2-sub">Quality bulk aggregates and soil—available for pickup, direct delivery, or full
+                    professional spreading.</p>
             </div>
-            <div class="material-card" data-od-id="mat-mulch">
-                <h3>Mulch</h3>
-                <p>Premium hardwood, dyed, and natural mulch for clean, healthy flower beds and landscaping.</p>
-            </div>
-            <div class="material-card" data-od-id="mat-soil">
-                <h3>Top Soil</h3>
-                <p>Rich, screened topsoil ready for lawn leveling, grading, and garden beds.</p>
-            </div>
-            <div class="material-card" data-od-id="mat-service">
+            <div class="material-grid" data-od-id="material-grid">
+                <div class="material-card" data-od-id="mat-gravel">
+                    <h3>Gravel</h3>
+                    <p>Driveway gravel, crushed stone, and decorative rock for paths, pads, and parking areas.</p>
+                </div>
+                <div class="material-card" data-od-id="mat-mulch">
+                    <h3>Mulch</h3>
+                    <p>Premium hardwood, dyed, and natural mulch for clean, healthy flower beds and landscaping.</p>
+                </div>
+                <div class="material-card" data-od-id="mat-soil">
+                    <h3>Top Soil</h3>
+                    <p>Rich, screened topsoil ready for lawn leveling, grading, and garden beds.</p>
+                </div>
+                <div class="material-card" data-od-id="mat-service">
                 <h3>Spreading & Installation</h3>
                 <p>Don't want to shovel it yourself? We spread and install gravel, mulch, and topsoil on-site.</p>
             </div>
-        </div>
+            </div>
 
-        <div class="callout-banner" data-od-id="delivery-banner">
-            <div class="callout-content">
-                <div class="callout-text" data-od-id="callout-info">
-                    <h3>Fast Local Delivery & Professional Spreading</h3>
-                    <p>Whether you need a single load of mulch or full gravel driveway delivery and spreading, give us a call for pricing and scheduling.</p>
-                </div>
-                <div class="callout-actions" data-od-id="callout-btns">
-                    <a href="tel:8642014185" class="btn btn-primary">Call 864-201-4185 for Delivery</a>
-                    <a href="#" class="btn btn-secondary">Get a Material Quote</a>
+            <div class="callout-banner" data-od-id="delivery-banner">
+                <div class="callout-content">
+                    <div class="callout-text" data-od-id="callout-info">
+                        <h3>Fast Local Delivery & Professional Spreading</h3>
+                        <p>Whether you need a single load of mulch or full gravel driveway delivery and spreading, give
+                            us a call for pricing and scheduling.</p>
+                    </div>
+                    <div class="callout-actions" data-od-id="callout-btns" style="display: grid; gap: 10px;">
+                        <a href="tel:8642014185" class="btn btn-primary">Call for Delivery</a>
+                        <a href="#" class="btn btn-secondary">Get a Material Quote</a>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<footer id="contact">
-    <div class="container">
-        <div class="footer-grid">
-            <div class="footer-logo" data-od-id="footer-brand">
-                <h2>H.L. Hardware & Market</h2>
-                <p style="opacity: 0.8; font-size: 0.95rem;">Local bargain hardware store, gravel lot flea market rentals, and bulk landscape material delivery & spreading.</p>
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo" data-od-id="footer-brand">
+                    <h2>H.L. Hardware & Market</h2>
+                    <p style="opacity: 0.8; font-size: 0.95rem;">Local bargain hardware store, gravel lot flea market
+                        rentals, and bulk landscape material delivery & spreading.</p>
+                </div>
+                <!-- <nav class="footer-nav" data-od-id="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#hardware">Hardware & Bargains</a></li>
+                        <li><a href="#flea-market">Flea Market Rentals</a></li>
+                        <li><a href="#landscape">Gravel, Mulch & Top Soil</a></li>
+                        <li><a href="#delivery">Delivery & Spreading</a></li>
+                    </ul>
+                </nav> -->
+                <div class="footer-contact" data-od-id="footer-info">
+                    <h4>Contact & Hours</h4>
+                    <a href="tel:86</strong>42014185">📞 864-201-4185</a>
+                    <p>Storefront: Mon, Weds-Sun, 8:30AM - 4PM</p>
+                </div>
             </div>
-            <nav class="footer-nav" data-od-id="footer-links">
-                <h4>Navigation</h4>
-                <ul>
-                    <li><a href="#hardware">Hardware & Bargains</a></li>
-                    <li><a href="#flea-market">Flea Market Rentals</a></li>
-                    <li><a href="#landscape">Gravel, Mulch & Top Soil</a></li>
-                    <li><a href="#delivery">Delivery & Spreading</a></li>
-                </ul>
-            </nav>
-            <div class="footer-contact" data-od-id="footer-info">
-                <h4>Contact & Hours</h4>
-                <a href="tel:86</strong>42014185">📞 864-201-4185</a>
-                <p>Storefront: Mon-Sat, 8AM - 5PM</p>
-                <p>Flea Market: Fri-Sun (Seasonal)</p>
+            <div
+                style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px; text-align: center; font-size: 0.875rem; opacity: 0.5;">
+                &copy; 2026 H.L. Hardware & Market. All rights reserved.
             </div>
         </div>
-        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px; text-align: center; font-size: 0.875rem; opacity: 0.5;">
-            &copy; 2026 H.L. Hardware & Market. All rights reserved.
-        </div>
-    </div>
-</footer>
+    </footer>
 
 </body>
+
 </html>
