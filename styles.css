@@ -16,10 +16,10 @@
   /* Layout & Spacing */
   --radius: 8px;
   --border-weight: 1px;
-  --grid-unit: 8px;
-}
-
-* {
+  img {
+    max-width: 100%;
+    height: auto;
+  }
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -31,6 +31,7 @@ body {
   font-family: var(--font-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  margin: 0px;
 }
 
 h1,
@@ -153,9 +154,9 @@ button,
 header {
   background-color: var(--surface);
   border-bottom: var(--border-weight) solid var(--border);
- /*  position: sticky; */
+  position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
 }
 
 .nav-container {
@@ -453,6 +454,31 @@ footer {
   text-decoration: none;
 }
 
+@media (max-width: 768px) {
+  .callout-banner {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 24px !important;
+  }
+
+  .callout-content,
+  .callout-text,
+  .callout-actions {
+    width: 100% !important;
+  }
+  
+  .callout-content {
+    flex-direction: column;
+  }
+
+  .callout-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-grid,
   .feature-grid,
@@ -473,7 +499,108 @@ footer {
     gap: 32px;
   }
 
-  .callel-content {
-    flex-direction: column;
+  .logo img {
+    width: 150px;
+  }
+
+  /* Hamburger Menu Styles */
+  button.menu-toggle {
+    display: none !important;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1000;
+  }
+
+  .hamburger,
+  .hamburger::before,
+  .hamburger::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--fg);
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .hamburger::before,
+  .hamburger::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .hamburger::before {
+    top: -8px;
+  }
+  .hamburger::after {
+    bottom: -8px;
+  }
+
+  /* Mobile Nav State */
+  @media (max-width: 640px) {
+    .menu-toggle {
+      display: block !important;
+    }
+
+    .nav-links {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      height: 100vh;
+      width: 70%;
+      background: var(--surface);
+      flex-direction: column;
+      padding: 80px 40px;
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+      transition: right 0.3s ease;
+    }
+
+    .nav-links.active {
+      right: 0;
+    }
+
+    .nav-links a {
+      font-size: 1.25rem;
+      padding: 12px 0;
+    }
+
+    /* Ensure tap targets are large enough */
+    .btn,
+    .nav-links a,
+    .nav-actions a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .hero-visual {
+      height: 250px !important;
+    }
+
+    .callout-banner {
+      padding: 32px 16px !important;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    section {
+      padding: 60px 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-size: calc(1.5rem + 1.5vw);
+    }
+  }
+
+  @media (max-width: 360px) {
+    .container {
+      padding: 0 16px;
+    }
   }
 }

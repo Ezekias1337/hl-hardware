@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>H.L. Hardware & Market | Bargain Hardware & Flea Market</title>
     <link rel="stylesheet" href="styles.css">
     <!-- Fonts -->
@@ -24,10 +24,13 @@
     </div>
 
     <header>
-        <div class="container nav-container">
+        <div class="nav-container">
             <a href="#" class="logo" data-od-id="nav-logo">
-                <img src="./images/logo.png" style="width: 150px;" />
+                <img src="./images/logo.png" alt="H.L. Hardware Logo" style="max-width: 150px;"/>
             </a>
+            <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
             <nav class="nav-links" data-od-id="nav-links">
                 <a href="/">Home</a>
                 <a href="/about.html">About Us</a>
@@ -182,6 +185,26 @@
         </div>
     </footer>
 
-</body>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
 
-</html>
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+                menuToggle.setAttribute('aria-expanded', !isExpanded);
+                navLinks.classList.toggle('active');
+            });
+
+            // Close menu when clicking a link (useful for anchor links)
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menuToggle.setAttribute('aria_expanded', 'false');
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+    });
+</script>
+</body>
