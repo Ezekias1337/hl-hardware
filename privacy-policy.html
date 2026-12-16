@@ -307,7 +307,7 @@
             }
 
             .nav-links {
-                display: none;
+                /*  display: none; */
             }
 
             .footer-grid {
@@ -336,12 +336,15 @@
 
     <!-- Main Navbar -->
     <header>
-        <div class="container nav-container">
-            <a href="#" class="logo" data-od-id="nav-logo">
-                <img src="./images/logo.png" style="width: 150px;" />
+        <div class="nav-container">
+            <a href="./index.html" class="logo" data-od-id="nav-logo">
+                <img src="./images/logo.png" alt="H.L. Hardware Logo" style="max-width: 150px;" />
             </a>
+            <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
             <nav class="nav-links" data-od-id="nav-links">
-                <a href="/">Home</a>
+                <a href="/index.html">Home</a>
                 <a href="/about.html">About Us</a>
                 <a href="/privacy-policy.html">Privacy Policy</a>
                 <a href="/terms.html">Terms of Service</a>
@@ -483,7 +486,8 @@
             </div>
         </div>
     </footer>
-
+    <script src="./js/handleMenu.js">
+    </script>
 </body>
 
 </html>

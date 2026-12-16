@@ -154,16 +154,18 @@ button,
 header {
   background-color: var(--surface);
   border-bottom: var(--border-weight) solid var(--border);
-  position: sticky;
+  /* position: sticky; */
   top: 0;
-  z-index: 1000;
+  /* z-index: 1000; */
 }
+
 
 .nav-container {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-evenly;
   padding: 16px 0;
+  /* z-index: 9000; */
 }
 
 .logo {
@@ -467,7 +469,7 @@ footer {
   .callout-actions {
     width: 100% !important;
   }
-  
+
   .callout-content {
     flex-direction: column;
   }
@@ -498,109 +500,114 @@ footer {
     text-align: center;
     gap: 32px;
   }
+}
 
-  .logo img {
-    width: 150px;
-  }
+.logo img {
+  width: 150px;
+}
 
-  /* Hamburger Menu Styles */
+/* Hamburger Menu Styles */
+button.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1000;
+}
+
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--fg);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger::before {
+  top: -8px;
+}
+.hamburger::after {
+  bottom: -8px;
+}
+
+/* Mobile Nav State */
+@media (max-width: 640px) {
   button.menu-toggle {
-    display: none;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 10px;
-    z-index: 1000;
-  }
-
-  .hamburger,
-  .hamburger::before,
-  .hamburger::after {
     display: block;
-    width: 24px;
-    height: 2px;
-    background: var(--fg);
-    position: relative;
-    transition: all 0.3s ease;
   }
 
-  .hamburger::before,
-  .hamburger::after {
-    content: "";
-    position: absolute;
-    width: 24px;
-    height: 2px;
-    transition: all 0.3s ease;
+  button.menu-toggle.hidden {
+    display: none;
   }
 
-  .hamburger::before {
-    top: -8px;
-  }
-  .hamburger::after {
-    bottom: -8px;
-  }
-
-  /* Mobile Nav State */
-  @media (max-width: 640px) {
-    .menu-toggle {
-      display: block !important;
-    }
-
-    .nav-links {
-      position: fixed;
-      top: 0;
-      right: -100%;
-      height: 100vh;
-      width: 70%;
-      background: var(--surface);
-      flex-direction: column;
-      padding: 80px 40px;
-      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
-      transition: right 0.3s ease;
-    }
-
-    .nav-links.active {
-      right: 0;
-    }
-
-    .nav-links a {
-      font-size: 1.25rem;
-      padding: 12px 0;
-    }
-
-    /* Ensure tap targets are large enough */
-    .btn,
-    .nav-links a,
-    .nav-actions a {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .hero-visual {
-      height: 250px !important;
-    }
-
-    .callout-banner {
-      padding: 32px 16px !important;
-    }
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 70%;
+    background: var(--surface);
+    flex-direction: column;
+    padding: 80px 40px;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
   }
 
-  @media (max-width: 1023px) {
-    section {
-      padding: 60px 0;
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-size: calc(1.5rem + 1.5vw);
-    }
+  .nav-links.active {
+    right: 0;
+    z-index: 10;
   }
 
-  @media (max-width: 360px) {
-    .container {
-      padding: 0 16px;
-    }
+  .nav-links a {
+    font-size: 1.25rem;
+    padding: 12px 0;
+  }
+
+  /* Ensure tap targets are large enough */
+  .btn,
+  .nav-links a,
+  .nav-actions a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .hero-visual {
+    height: 250px !important;
+  }
+
+  .callout-banner {
+    padding: 32px 16px !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  section {
+    padding: 60px 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-size: calc(1.5rem + 1.5vw);
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding: 0 16px;
   }
 }
