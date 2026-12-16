@@ -505,7 +505,7 @@ footer {
 
   /* Hamburger Menu Styles */
   button.menu-toggle {
-    display: none !important;
+    display: none;
     background: transparent;
     border: none;
     cursor: pointer;
