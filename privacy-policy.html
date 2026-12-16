@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | H.L. Hardware & Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* H.L. Hardware Design System Tokens */
+            --bg: #faf7f2;
+            --foreground: #8f2428; /* Crimson */
+            --accent-warm: #c68b3c;
+            --surface: #ffffff;
+            --secondary: #1f1e1d; /* Charcoal */
+            --border: #ddd5c7;
+            --text-secondary: #57524b;
+            --surface-alt: #f1ece3;
+            
+            /* Typography */
+            --font-display: 'Fraunces', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+
+            /* Layout */
+            --radius: 8px;
+            --container-max-width: 1200px;
+            --reading-max-width: 740px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--foreground);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* --- Reused Components from Index --- */
+        
+        .announcement-bar {
+            background-color: #1f1e1d;
+            color: #faf7f2;
+            text-align: center;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+
+        .nav-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--foreground);
+            font-size: 18px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--foreground); }
+
+        .nav-cta {
+            background-color: var(--foreground);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- Privacy Page Specific Styles --- */
+
+        .page-header {
+            background-color: var(--bg);
+            padding: 60px 24px;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--surface-alt);
+            color: var(--foreground);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.1;
+            margin-bottom: 16px;
+            color: var(--foreground);
+        }
+
+        .subheadline {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 20px;
+            color: var(--text-secondary);
+        }
+
+        .metadata {
+            margin-top: 24px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .main-layout {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 60px;
+            padding: 80px 24px;
+        }
+
+        /* Sidebar TOC */
+        .toc-card {
+            position: sticky;
+            top: 100px;
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border);
+            padding: 32px;
+            border-radius: var(--radius);
+            height: fit-content;
+        }
+
+        .toc-card h3 {
+            font-family: var(--font-display);
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--foreground);
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-list li {
+            margin-bottom: 12px;
+        }
+
+        .toc-list a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 15px;
+            transition: color 0.2s, padding-left 0.2s;
+        }
+
+        .toc-list a:hover {
+            color: var(--foreground);
+            padding-left: 4px;
+        }
+
+        /* Content Container */
+        .content-container {
+            max-width: var(--reading-max-width);
+            background-color: var(--surface);
+            padding: 0;
+        }
+
+        .legal-section {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .legal-section:last-child { border-bottom: none; }
+
+        .legal-section h2 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            margin-bottom: 24px;
+            color: var(--foreground);
+        }
+
+        .legal-section p, .legal-section li {
+            color: var(--text-secondary);
+            font-size: 17px;
+            margin-bottom: 16px;
+        }
+
+        .legal-section ul {
+            padding-left: 20px;
+        }
+
+        .legal-section li {
+            margin-bottom: 8px;
+        }
+
+        /* Callout Box */
+        .contact-callout {
+            background-color: var(--surface-alt);
+            border-left: 4px solid var(--foreground);
+            padding: 32px;
+            margin-top: 40px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .contact-callout h4 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--foreground);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1f1e1d;
+            color: #faf7f2;
+            padding: 60px 24px;
+        }
+
+        .footer-grid {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .footer-col h4 { margin-bottom: 20px; font-size: 18px; }
+        .footer-col p, .footer-col a { color: #dcdad5; text-decoration: none; font-size: 15px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 10px; }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .main-layout { grid-template-columns: 1fr; padding: 40px 24px; }
+            .toc-card { position: static; margin-bottom: 40px; }
+            .nav-links { display: none; } 
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 32px; }
+            .subheadline { font-size: 17px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        🚚 Local Delivery & Landscape Spreading Available • Call Today: 864-201-4185
+    </div>
+
+    <!-- Main Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">H.L. Hardware & Market</a>
+            <div class="nav-links">
+                <a href="index.html#hardware">Hardware & Market</a>
+                <a href="index.html#flea-market">Flea Market Rentals</a>
+                <a href="index.html#landscape">Landscape Materials</a>
+                <a href="index.html#delivery">Delivery & Spreading</a>
+                <a href="about.html">About Us</a>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <a href="tel:8642014185" class="nav-link" style="text-decoration: none; color: var(--foreground); font-weight: 700;">864-201-4185</a>
+                <a href="index.html#rent" class="nav-cta">Rent Vendor Space</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header Banner -->
+    <header class="page-header">
+        <span class="badge">LEGAL & PRIVACY</span>
+        <h1>Privacy Policy</h1>
+        <p class="subheadline">How H.L. Hardware & Market collects, uses, and protects your information when you browse our website, inquire about flea market vendor spaces, or schedule landscape material delivery and spreading.</p>
+        <div class="metadata">
+            Last Updated: December 2026 • H.L. Hardware & Market • Phone: 864-201-4185
+        </div>
+    </header>
+
+    <!-- Main Document Layout -->
+    <main class="main-layout">
+        
+        <!-- Sidebar Table of Contents -->
+        <aside>
+            <nav class="toc-card">
+                <h3>On This Page</h3>
+                <ul class="toc-list">
+                    <li><a href="#info-collect">1. Information We Collect</a></li>
+                    <li><intese#use-info">2. How We Use Your Information</a></li>
+                    <li><a href="#vendor-delivery">3. Vendor Space Rentals & Delivery Scheduling</a></li>
+                    <li><a href="#cookies">4. Cookies & Basic Website Analytics</a></li>
+                    <li><a href="#sharing">5. Sharing & Disclosure of Information</a></li>
+                    <li><a href="#security">6. Data Security & Retention</a></li>
+                    <li><a href="#contact">7. Your Privacy Choices & Contact</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Reading Container -->
+        <div class="content-container">
+            <article>
+                <section id="info-collect" class="legal-section">
+                    <h2>1. Information We Collect</h2>
+                    <p>We collect information directly from customers and vendors to facilitate our services.</p>
+                    <ul>
+                        <li><strong>Contact Information:</strong> Name, phone number, and email address when you call us (86rad 201-4185), submit a quote form, or reserve a flea market vendor booth.</li>
+                        <li><strong>Delivery & Site Details:</strong> Property address, drop-off instructions, and project notes when scheduling gravel, mulch, or topsoil delivery and spreading.</li>
+                        <li><strong>Vendor Rental Details:</strong> Business/booth name, product category, and requested rental dates for outdoor gravel lot spaces.</li>
+                        <li><strong>Basic Technical Data:</strong> Standard browser/device information and basic page-view metrics to keep the website functional.</li>
+                    </ul>
+                </section>
+
+                <section id="use-info" class="legal-section">
+                    <h2>2. How We Use Your Information</h2>
+                    <ul>
+                        <li>Responding to storefront product inquiries, material quotes, and phone calls.</li>
+                        <li>Scheduling and fulfilling local deliveries and on-site spreading/installation of gravel, mulch, and topsoil.</li>
+                        <li>Managing flea market gravel space reservations, vendor check-ins, and market updates.</li>
+                        <li>Maintaining accurate billing, receipts, and customer service records.</li>
+                    </ul>
+                </section>
+
+                <section id="vendor-delivery" class="legal-section">
+                    <h2>3. Vendor Space Rentals & Delivery Scheduling</h2>
+                    <p>Site addresses and contact numbers provided for bulk deliveries or vendor space bookings are used strictly to coordinate logistics, confirm arrival windows, and communicate weather or schedule updates.</p>
+                </section>
+
+                <section id="cookies" class="legal-section">
+                    <h2>4. Cookies & Basic Website Analytics</h2>
+                    <p>This site may use essential cookies or basic, privacy-respecting analytics to ensure fast load times and reliable navigation. You can disable cookies in your browser settings at any time.</p>
+                </section>
+
+                <section id="sharing" class="legal-section">
+                    <h2>5. Sharing & Disclosure of Information</h2>
+                    <p>H.L. Hardware & Market <strong>does not sell, rent, or trade</strong> customer or vendor personal information to third-party marketers. Information is only shared when necessary to process payments, fulfill deliveries, or comply with applicable law.</p>
+                </section>
+
+                <section id="security" class="legal-section">
+                    <h2>6. Data Security & Retention</h2>
+                    <p>We use reasonable administrative and technical safeguards to protect customer and vendor records. Information is retained only as long as needed to fulfill orders, manage vendor rentals, or satisfy tax and business recordkeeping requirements.</p>
+                </section>
+
+                <section id="contact" class="legal-section">
+                    <div class="contact-callout">
+                        <h4>Questions or Data Requests?</h4>
+                        <p>You may request to update or delete your contact information from our vendor or delivery records at any time. Contact H.L. Hardware & Market at <strong>864-201-4185</strong> or speak with us in-store.</p>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>H.L. Hardware & Market</h4>
+                <p>Local bargain hardware store, gravel lot flea market rentals, and bulk landscape material delivery & spreading.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#hardware">Hardware & Bargains</a></li>
+
+                    <li><a href="index.html#flea-market">Flea Market Rentals</a></li>
+                    <li><a href="index.html#landscape">Gravel, Mulch & Top Soil</a></li>
+                    <li><a href="index.html#delivery">Delivery & Spreading</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p>Phone: <a href="tel:8642014185" style="color: #faf7f2;">864-201-4185</a></p>
+                <p>Visit our Storefront in person for the best deals!</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
